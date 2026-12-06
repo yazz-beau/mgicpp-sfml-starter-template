@@ -51,12 +51,14 @@ bool Game::init()
 	//  T E X T U R E S  +  S P R I T E  //
 
 	animals[0].loadFromFile("../Data/Images/critcros/Char1.png");
-	animals[1].loadFromFile("../Data/Images/critcros/Char2.png");
-	animals[2].loadFromFile("../Data/Images/critcros/Char3.png");
+	animals[0].loadFromFile("../Data/Images/critcros/Char1.png");
+	/*animals[1].loadFromFile("../Data/Images/Critter Crossing/elephant.png");
+	animals[1].loadFromFile("../Data/Images/Critter Crossing/moose.png");
+	animals[2].loadFromFile("../Data/Images/Critter Crossing/penguin.png");
 
-	passports[0].loadFromFile("../Data/Images/critcros/Char1_passport.jpg");
-	passports[1].loadFromFile("../Data/Images/critcros/Char2_passport.jpg");
-	passports[2].loadFromFile("../Data/Images/critcros/Char3_passport.jpg");
+	passports[0].loadFromFile("../Data/Images/Critter Crossing/elephant passport.png");
+	passports[1].loadFromFile("../Data/Images/Critter Crossing/moose passport.png");
+	passports[2].loadFromFile("../Data/Images/Critter Crossing/penguin passport.png");*/
 
 	character = new sf::Sprite(animals[0]);
     passport = new sf::Sprite(passports[0]);
@@ -331,9 +333,9 @@ void Game::keyPressed(const sf::Event::KeyPressed* event)
 				in_game = true;
 				start_menu = false;
 			}
-			break;
 		}
-	}
+
+	} 		break;
 	case QUIT:
 	{
 
@@ -357,9 +359,8 @@ void Game::keyPressed(const sf::Event::KeyPressed* event)
 			{
 				window.close();
 			}
-			break;
 		}
-	}
+	} 		break;
 	case INST:
 	{
 
@@ -398,7 +399,7 @@ void Game::keyPressed(const sf::Event::KeyPressed* event)
 	{
 		if (event->scancode == sf::Keyboard::Scancode::Enter)
 		{
-			win == false;
+			win = false;
 
 			start_menu = true;
 		}
@@ -408,7 +409,7 @@ void Game::keyPressed(const sf::Event::KeyPressed* event)
 	{
 		if (event->scancode == sf::Keyboard::Scancode::Enter)
 		{
-			lose == false;
+			lose = false;
 
 			start_menu = true;
 		}
@@ -539,10 +540,11 @@ void Game::winloseConditions()
 
 void Game::reset_game()
 {
+	std::cout << "Resetting game \n";
 	if (win == true || lose == true)
 	{
 		score = 0;
-		lives = 0; 
+		lives = 3;
 	}
 
 }

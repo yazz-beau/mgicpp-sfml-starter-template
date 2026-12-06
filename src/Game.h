@@ -66,8 +66,8 @@ class Game
   sf::Sprite* character;
   sf::Sprite* passport;
 
-  sf::Texture* animals = new sf::Texture[3];
-  sf::Texture* passports = new sf::Texture[3];
+  sf::Texture* animals = new sf::Texture[6];
+  sf::Texture* passports = new sf::Texture[6];
 
   //   S T A T E S   //
 
