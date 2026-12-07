@@ -12,9 +12,12 @@ Game::Game(sf::RenderWindow& game_window): window(game_window)
 Game::~Game()
 {
 	delete[] animals;
-	delete[] passports;
+	//delete[] passports;
+	/*delete[] sky;*/
+
 	delete[] character;
 	delete[] passport;
+	/*delete[] day;*/
 }
 
 // We call this once after the game class is instantiated
@@ -48,10 +51,50 @@ bool Game::init()
 	textDetail(lives_, sf::Color::Black, 50);
 	textPosition(lives_, 800, 20);
 
+	//   L A Y O U T   //
+
+
+	behind_char.setPosition({ 14,10 });
+	behind_char.setScale({ 0.47,0.50 });
+
+	frame.setPosition({ 0,0 });
+	frame.setScale({ 0.5,0.52 });
+
+	counter.setPosition({ 0,0 });
+	counter.setScale({ 0.7,0.9 });
+
+	desktop.setPosition({ 500,0 });
+	desktop.setScale({ 1,1 });
+
 	//  T E X T U R E S  +  S P R I T E  //
 
 	animals[0].loadFromFile("../Data/Images/critcros/Char1.png");
-	animals[0].loadFromFile("../Data/Images/critcros/Char1.png");
+	animals[1].loadFromFile("../Data/Images/critcros/Char2.png");
+	animals[2].loadFromFile("../Data/Images/critcros/Char3.png");
+	animals[3].loadFromFile("../Data/Images/critcros/Char4.png");
+	animals[4].loadFromFile("../Data/Images/critcros/Char5.png");
+	animals[5].loadFromFile("../Data/Images/critcros/Char6.png");
+
+	_passports.get()->resize(7);
+	_passports.get()->at(0).loadFromFile("../Data/Images/critcros/Char1_passport.png");
+	_passports.get()->at(1).loadFromFile("../Data/Images/critcros/Char2_passport.png");
+	_passports.get()->at(2).loadFromFile("../Data/Images/critcros/Char3_passport.png");
+	_passports.get()->at(3).loadFromFile("../Data/Images/critcros/Char4_passport.png");
+	_passports.get()->at(4).loadFromFile("../Data/Images/critcros/Char5_passport.png");
+	_passports.get()->at(5).loadFromFile("../Data/Images/critcros/Char6_passport.png");
+	_passports.get()->at(6).loadFromFile("../Data/Images/critcros/passport_closed.png");
+
+	/*sky[0].loadFromFile("../Data/Images/critcros/sky1.png");
+	sky[1].loadFromFile("../Data/Images/critcros/sky2.png");
+	sky[2].loadFromFile("../Data/Images/critcros/sky3.png");
+	sky[3].loadFromFile("../Data/Images/critcros/sky4.png");
+	sky[4].loadFromFile("../Data/Images/critcros/sky5.png");
+	sky[5].loadFromFile("../Data/Images/critcros/sky6.png");
+	sky[6].loadFromFile("../Data/Images/critcros/sky7.png");
+	sky[7].loadFromFile("../Data/Images/critcros/sky8.png");
+	sky[8].loadFromFile("../Data/Images/critcros/sky9.png");
+	sky[9].loadFromFile("../Data/Images/critcros/sky10.png");*/
+
 	/*animals[1].loadFromFile("../Data/Images/Critter Crossing/elephant.png");
 	animals[1].loadFromFile("../Data/Images/Critter Crossing/moose.png");
 	animals[2].loadFromFile("../Data/Images/Critter Crossing/penguin.png");
@@ -61,20 +104,22 @@ bool Game::init()
 	passports[2].loadFromFile("../Data/Images/Critter Crossing/penguin passport.png");*/
 
 	character = new sf::Sprite(animals[0]);
-    passport = new sf::Sprite(passports[0]);
+    passport = new sf::Sprite(_passports.get()->at(0));
+	/*day = new sf::Sprite(sky[0]);*/
 
 	character->setTexture(animals[animal_index]);
-	passport->setTexture(passports[passport_index]);
+	passport->setTexture(_passports.get()->at(passport_index));
+	//day->setTexture(sky[day_index]);
 
-	/*character->setScale({1.5, 1.5});
-	character->setPosition(sf::Vector2f(window.getSize().x / 12, window.getSize().y / 12));
+
+	/*character->setPosition(sf::Vector2f(window.getSize().x / 12, window.getSize().y / 12));
 
 	passport->setTexture(passports[passport_index], true);
 	passport->setScale({ 0.6, 0.6 });
 	passport->setPosition(sf::Vector2f(window.getSize().x / 2, window.getSize().y / 3));*/
 
 	/*character->setPosition({ 500.f,500.f });*/
-	passport->setPosition({ 500.f,50.f });
+	
 
 	newAnimal();
 
@@ -112,6 +157,7 @@ bool Game::init()
 //use it for everything that needs to update between frames
 void Game::update(float dt)
 {
+	passport_size();
 	dragSprite(dragged);
 	score_.setString("Score: " + std::to_string(score));
 	lives_.setString("Lives: " + std::to_string(lives));
@@ -146,7 +192,11 @@ void Game::render()
 	if (in_game)
 	{
 		window.draw(background);
+		window.draw(behind_char);
 		window.draw(*character);
+		window.draw(frame);
+		window.draw(counter);
+		window.draw(desktop);
 		window.draw(*passport);
 		window.draw(score_);
 		window.draw(lives_);
@@ -396,8 +446,7 @@ void Game::keyPressed(const sf::Event::KeyPressed* event)
 	}
 
 	if (win == true)
-	{
-		if (event->scancode == sf::Keyboard::Scancode::Enter)
+	{		if (event->scancode == sf::Keyboard::Scancode::Enter)
 		{
 			win = false;
 
@@ -441,16 +490,24 @@ void Game::textPosition(sf::Text& text, float x, float y)
 
 void Game::newAnimal()
 {
-	animal_index = rand() % 3;
-	passport_index = rand() % 3;
+	animal_index = rand() % 5;
+	passport_index = rand() % 5;
 
 	character->setTexture(animals[animal_index], true);
-	character->setScale({ 1.5, 1.5 });
-	character->setPosition(sf::Vector2f(window.getSize().x / 12, window.getSize().y / 12));
+	/*character->setScale({ 1.5, 1.5 });
+	character->setPosition(sf::Vector2f(window.getSize().x / 12, window.getSize().y / 12));*/
 
-	passport->setTexture(passports[passport_index], true);
-	passport->setScale({ 0.6, 0.6 });
-	passport->setPosition(sf::Vector2f(window.getSize().x / 2, window.getSize().y / 3));
+	passport->setTexture(_passports.get()->at(passport_index), true);
+	/*passport->setScale({ 0.6, 0.6 });
+	passport->setPosition(sf::Vector2f(window.getSize().x / 2, window.getSize().y / 3));*/
+
+	/*day->setTexture(sky[day_index], true);*/
+
+	character->setScale({ 0.5, 0.5 });
+	passport->setScale({ 0.3, 0.3 });
+
+	character->setPosition({ 5.f,50.f });
+	passport->setPosition({ 100.f,300.f });
 
 }
 
@@ -547,4 +604,19 @@ void Game::reset_game()
 		lives = 3;
 	}
 
+}
+
+void Game::passport_size()
+{
+	if (desktop.getGlobalBounds().findIntersection(passport->getGlobalBounds()))
+	{
+		passport->setScale({ 0.5, 0.5 });
+		passport->setTexture(_passports.get()->at(passport_index), true);
+	}
+	else
+	{
+		/*passports[6].loadFromFile("../Data/Images/critcros/passport_closed.png");*/
+		passport->setTexture(_passports.get()->at(6), true);
+		passport->setScale({ 0.2, 0.2 });
+	}
 }

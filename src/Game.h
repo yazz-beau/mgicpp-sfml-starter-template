@@ -26,6 +26,7 @@ class Game
   void acceptRejectPoints();
   void winloseConditions();
   void reset_game();
+  void passport_size();
 
  private:
   sf::RenderWindow& window;
@@ -51,6 +52,18 @@ class Game
   sf::Texture menu_background_texture{ "../Data/Images/kenney_physicspack/PNG/Backgrounds/blue_land.png" };
   sf::Sprite menu_background = sf::Sprite(menu_background_texture);
 
+  sf::Texture behind_char_texture{ "../Data/Images/critcros/background.png" };
+  sf::Sprite behind_char = sf::Sprite(behind_char_texture);
+
+  sf::Texture frame_texture{ "../Data/Images/critcros/frame.png" };
+  sf::Sprite frame = sf::Sprite(frame_texture);
+
+  sf::Texture counter_texture{ "../Data/Images/critcros/counter.png" };
+  sf::Sprite counter = sf::Sprite(counter_texture);
+
+  sf::Texture desktop_texture{ "../Data/Images/critcros/desktop.png" };
+  sf::Sprite desktop = sf::Sprite(desktop_texture);
+
   sf::Texture accept_texture{ "../Data/Images/Critter Crossing/accept button.png" };
   sf::Sprite accept_stamp = sf::Sprite(accept_texture);
 
@@ -65,9 +78,12 @@ class Game
 
   sf::Sprite* character;
   sf::Sprite* passport;
+  sf::Sprite* day;
 
   sf::Texture* animals = new sf::Texture[6];
-  sf::Texture* passports = new sf::Texture[6];
+  //sf::Texture* passports = new sf::Texture[6];
+  std::unique_ptr<std::vector<sf::Texture>> _passports = std::make_unique<std::vector<sf::Texture>>();
+  sf::Texture* sky = new sf::Texture[10];
 
   //   S T A T E S   //
 
@@ -81,7 +97,8 @@ class Game
   bool stamped = false;
   
   int animal_index;
-  int passport_index;
+  int passport_index = 0;
+ /* int day_index;*/
 
   int score = 0;
   sf::Text score_ {font, "Score: " + std::to_string(score)};
