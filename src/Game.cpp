@@ -12,12 +12,10 @@ Game::Game(sf::RenderWindow& game_window): window(game_window)
 Game::~Game()
 {
 	delete[] animals;
-	//delete[] passports;
-	/*delete[] sky;*/
 
-	delete[] character;
-	delete[] passport;
-	/*delete[] day;*/
+	delete character;
+	delete passport;
+	delete day;
 }
 
 // We call this once after the game class is instantiated
@@ -54,16 +52,16 @@ bool Game::init()
 	//   L A Y O U T   //
 
 
-	behind_char.setPosition({ 14,10 });
-	behind_char.setScale({ 0.47,0.50 });
+	behind_char.setPosition({ 4,5 });
+	behind_char.setScale({ 0.4,0.50 });
 
 	frame.setPosition({ 0,0 });
-	frame.setScale({ 0.5,0.52 });
+	frame.setScale({ 0.4,0.5 });
 
-	counter.setPosition({ 0,0 });
-	counter.setScale({ 0.7,0.9 });
+	counter.setPosition({ 0,-200 });
+	counter.setScale({ 0.4,1.2 });
 
-	desktop.setPosition({ 500,0 });
+	desktop.setPosition({ 400,0 });
 	desktop.setScale({ 1,1 });
 
 	//  T E X T U R E S  +  S P R I T E  //
@@ -84,6 +82,19 @@ bool Game::init()
 	_passports.get()->at(5).loadFromFile("../Data/Images/critcros/Char6_passport.png");
 	_passports.get()->at(6).loadFromFile("../Data/Images/critcros/passport_closed.png");
 
+	_sky.get()->resize(10);
+	_sky.get()->at(0).loadFromFile("../Data/Images/critcros/sky1.png");
+	_sky.get()->at(1).loadFromFile("../Data/Images/critcros/sky2.png");
+	_sky.get()->at(2).loadFromFile("../Data/Images/critcros/sky3.png");
+	_sky.get()->at(3).loadFromFile("../Data/Images/critcros/sky4.png");
+	_sky.get()->at(4).loadFromFile("../Data/Images/critcros/sky5.png");
+	_sky.get()->at(5).loadFromFile("../Data/Images/critcros/sky6.png");
+	_sky.get()->at(6).loadFromFile("../Data/Images/critcros/sky7.png");
+	_sky.get()->at(7).loadFromFile("../Data/Images/critcros/sky8.png");
+	_sky.get()->at(8).loadFromFile("../Data/Images/critcros/sky9.png");
+	_sky.get()->at(9).loadFromFile("../Data/Images/critcros/sky10.png");
+	
+
 	/*sky[0].loadFromFile("../Data/Images/critcros/sky1.png");
 	sky[1].loadFromFile("../Data/Images/critcros/sky2.png");
 	sky[2].loadFromFile("../Data/Images/critcros/sky3.png");
@@ -103,13 +114,16 @@ bool Game::init()
 	passports[1].loadFromFile("../Data/Images/Critter Crossing/moose passport.png");
 	passports[2].loadFromFile("../Data/Images/Critter Crossing/penguin passport.png");*/
 
+
 	character = new sf::Sprite(animals[0]);
     passport = new sf::Sprite(_passports.get()->at(0));
-	/*day = new sf::Sprite(sky[0]);*/
+	day = new sf::Sprite(_sky.get()->at(0));
 
-	character->setTexture(animals[animal_index]);
-	passport->setTexture(_passports.get()->at(passport_index));
-	//day->setTexture(sky[day_index]);
+	newAnimal();
+
+	day->setTexture(_sky.get()->at(day_index));
+	/*character->setTexture(animals[animal_index]);
+	passport->setTexture(_passports.get()->at(passport_index));*/
 
 
 	/*character->setPosition(sf::Vector2f(window.getSize().x / 12, window.getSize().y / 12));
@@ -119,9 +133,6 @@ bool Game::init()
 	passport->setPosition(sf::Vector2f(window.getSize().x / 2, window.getSize().y / 3));*/
 
 	/*character->setPosition({ 500.f,500.f });*/
-	
-
-	newAnimal();
 
 	// M O U S E   M O V E //
 
@@ -139,6 +150,18 @@ bool Game::init()
 	textPosition(win_text, 450, 100);
 	textDetail(lose_text, sf::Color::Black, 50);
 	textPosition(lose_text, 450, 100);
+
+	textDetail(shift_over, sf::Color::Black, 70);
+	textPosition(shift_over, 380, 100);
+
+	textDetail(level_up, sf::Color::Blue, 40);
+	textPosition(level_up, 250, 270);
+
+	textDetail(press_ent, sf::Color::Blue, 30);
+	textPosition(press_ent, 280, 400);
+
+	textDetail(quit_early, sf::Color::Blue, 30);
+	textPosition(quit_early, 350, 500);
 
 	textDetail(menu_option, sf::Color::Blue, 50);
 	textPosition(menu_option, 350, 400);
@@ -161,6 +184,8 @@ void Game::update(float dt)
 	dragSprite(dragged);
 	score_.setString("Score: " + std::to_string(score));
 	lives_.setString("Lives: " + std::to_string(lives));
+	level_.setString("Level: " + std::to_string(level));
+	level_up.setString("You have progressed to day " + std::to_string(level) + "/3" );
 
 	if (accept == true)
 	{
@@ -197,15 +222,18 @@ void Game::render()
 		window.draw(frame);
 		window.draw(counter);
 		window.draw(desktop);
+		window.draw(*day);
 		window.draw(*passport);
 		window.draw(score_);
 		window.draw(lives_);
+		window.draw(level_);
 
-		if (accept == true)
+		if (accept == true && bigpp == true)
 		{
 			window.draw(accept_ink);
 		}
-		if (reject == true)
+
+		if (reject == true && bigpp == true)
 		{
 			window.draw(reject_ink);
 		}
@@ -224,6 +252,17 @@ void Game::render()
 		window.draw(menu_background);
 		window.draw(instructions);
 		window.draw(instruct_menu);
+
+		return;
+	}
+
+	if (progress == true)
+	{
+		window.draw(menu_background);
+		window.draw(level_up);
+		window.draw(press_ent);
+		window.draw(shift_over);
+		window.draw(quit_early);
 
 		return;
 	}
@@ -343,6 +382,7 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 	// Don't need to extract position to a variable like this, this is just to show you it's a Vector2i
 	sf::Vector2i position = event->position;
 	
+	passport_size();
 }
 
 //Called by event polling when a MouseButtonReleased event is found
@@ -445,6 +485,28 @@ void Game::keyPressed(const sf::Event::KeyPressed* event)
 		window.close();
 	}
 
+
+	if (progress == true)
+	{
+		if (event->scancode == sf::Keyboard::Scancode::Enter)
+		{
+			progress = false;
+		    in_game = true;
+
+			lives = 3;
+			day_index = -1;
+
+			newAnimal();
+		}
+
+		if (event->scancode == sf::Keyboard::Scancode::X)
+		{
+			progress = false;
+			start_menu == true;
+
+		}
+	}
+
 	if (win == true)
 	{		if (event->scancode == sf::Keyboard::Scancode::Enter)
 		{
@@ -490,8 +552,9 @@ void Game::textPosition(sf::Text& text, float x, float y)
 
 void Game::newAnimal()
 {
-	animal_index = rand() % 5;
-	passport_index = rand() % 5;
+	animal_index = rand() % 6;
+	passport_index = rand() % 6;
+	day_index = day_index + 1;
 
 	character->setTexture(animals[animal_index], true);
 	/*character->setScale({ 1.5, 1.5 });
@@ -501,14 +564,15 @@ void Game::newAnimal()
 	/*passport->setScale({ 0.6, 0.6 });
 	passport->setPosition(sf::Vector2f(window.getSize().x / 2, window.getSize().y / 3));*/
 
-	/*day->setTexture(sky[day_index], true);*/
+	day->setTexture(_sky.get()->at(day_index), true);
 
-	character->setScale({ 0.5, 0.5 });
+	character->setScale({ 0.4, 0.4 });
 	passport->setScale({ 0.3, 0.3 });
+	day->setScale({ 0.7, 0.6 });
 
 	character->setPosition({ 5.f,50.f });
-	passport->setPosition({ 100.f,300.f });
-
+	passport->setPosition({ 30.f,300.f });
+	day->setPosition({ 400.f,0.f });
 }
 
 void Game::dragSprite(sf::Sprite* sprite)
@@ -520,6 +584,14 @@ void Game::dragSprite(sf::Sprite* sprite)
 
 		sf::Vector2f drag_position = mouse_positionf - drag_offset;
 		sprite->setPosition({ drag_position.x, drag_position.y });
+
+		if (stamped == true)
+		{
+			//passport looks open when dragged so you can see stamp
+			bigpp = true;
+			passport->setTexture(_passports.get()->at(passport_index), true);
+			passport->setScale({ 0.5, 0.5 });
+		}
 	}
 }
 
@@ -548,22 +620,35 @@ void Game::acceptRejectPoints()
 		std::cout << "Correct";
 	}
 
-	if (score == 10)
-	{
-		win = true;
-		in_game = false;
-
-		reset_game();
-	}
-
 	if (lives == 0)
 	{
 		lose = true;
 		in_game = false;
-
 		reset_game();
+		return;
 	}
 
+	if (day_index >= 9)
+	{
+		if (level >= 3)
+		{
+			win = true;
+			in_game = false;
+			reset_game();
+			return;
+		}
+
+		level++;
+		progress = true;
+		in_game = false;
+
+		accept = false;
+		reject = false;
+
+		reset_round();
+
+		return;
+	}
 
 	accept = false;
 	reject = false;
@@ -602,21 +687,44 @@ void Game::reset_game()
 	{
 		score = 0;
 		lives = 3;
+		day_index = 0;
 	}
 
 }
 
+void Game::reset_round()
+{
+	std::cout << "Resetting round \n";
+	if (progress == true)
+	{
+		lives = 3;
+		day_index = 0;
+	}
+}
+
 void Game::passport_size()
 {
+
 	if (desktop.getGlobalBounds().findIntersection(passport->getGlobalBounds()))
 	{
+		bigpp = true; 
+        passport->setTexture(_passports.get()->at(passport_index), true);
 		passport->setScale({ 0.5, 0.5 });
-		passport->setTexture(_passports.get()->at(passport_index), true);
+
+		reject_ink.setScale({ 1,1 });
+		accept_ink.setScale({ 1,1 });
 	}
-	else
+	if (counter.getGlobalBounds().findIntersection(passport->getGlobalBounds()))
 	{
-		/*passports[6].loadFromFile("../Data/Images/critcros/passport_closed.png");*/
+		bigpp = false;
 		passport->setTexture(_passports.get()->at(6), true);
 		passport->setScale({ 0.2, 0.2 });
+
+		/*passport->setPosition(passport->getGlobalBounds().findIntersection(mouse_positionf));*/
+
+		//accept_ink.setPosition(passport->getPosition() + accept_stamp_offset);
+
+		//reject_ink.setScale({0.5,0.5});
+		//accept_ink.setScale({ 0.5,0.5 });
 	}
 }
