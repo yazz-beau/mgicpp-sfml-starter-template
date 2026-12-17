@@ -24,8 +24,11 @@ class Game
   void newAnimal();
   void dragSprite(sf::Sprite* sprite);
   void acceptRejectPoints();
-  void winloseConditions();
+ /* void winloseConditions();*/
   void reset_game();
+  void reset_round();
+  void passport_size();
+  void passport_writing();
 
  private:
   sf::RenderWindow& window;
@@ -51,6 +54,18 @@ class Game
   sf::Texture menu_background_texture{ "../Data/Images/kenney_physicspack/PNG/Backgrounds/blue_land.png" };
   sf::Sprite menu_background = sf::Sprite(menu_background_texture);
 
+  sf::Texture behind_char_texture{ "../Data/Images/critcros/background.png" };
+  sf::Sprite behind_char = sf::Sprite(behind_char_texture);
+
+  sf::Texture frame_texture{ "../Data/Images/critcros/frame.png" };
+  sf::Sprite frame = sf::Sprite(frame_texture);
+
+  sf::Texture counter_texture{ "../Data/Images/critcros/counter.png" };
+  sf::Sprite counter = sf::Sprite(counter_texture);
+
+  sf::Texture desktop_texture{ "../Data/Images/critcros/desktop.png" };
+  sf::Sprite desktop = sf::Sprite(desktop_texture);
+
   sf::Texture accept_texture{ "../Data/Images/Critter Crossing/accept button.png" };
   sf::Sprite accept_stamp = sf::Sprite(accept_texture);
 
@@ -63,25 +78,41 @@ class Game
   sf::Texture reject_ink_texture{ "../Data/Images/Critter Crossing/reject.png" };
   sf::Sprite reject_ink = sf::Sprite(reject_ink_texture);
 
+  //     A R R A Y     //
+
   sf::Sprite* character;
   sf::Sprite* passport;
+  sf::Sprite* day;
 
-  sf::Texture* animals = new sf::Texture[3];
-  sf::Texture* passports = new sf::Texture[3];
+  //sf::Texture* animals = new sf::Texture[8];
+  std::unique_ptr<std::vector<sf::Texture>> _animals = std::make_unique<std::vector<sf::Texture>>();
+  //sf::Texture* passports = new sf::Texture[6];
+  std::unique_ptr<std::vector<sf::Texture>> _passports = std::make_unique<std::vector<sf::Texture>>();
+  /*sf::Texture* sky = new sf::Texture[10];*/
+  std::unique_ptr<std::vector<sf::Texture>> _sky = std::make_unique<std::vector<sf::Texture>>();
 
   //   S T A T E S   //
 
   bool start_menu = true;
   bool in_game = false;
   bool in_menu = false;
+  bool progress = false;
   bool instruct = false;
   bool aRwindowOpen = false;
   bool accept = false;
   bool reject = false;
   bool stamped = false;
-  
+  bool bigpp = false;
+
   int animal_index;
-  int passport_index;
+  int passport_index = 0;
+  int day_index = -1;
+  int level = 1;
+  sf::Text level_{ font, "Level: " + std::to_string(level) };
+  sf::Text level_up{ font, "You have progressed to day " + std::to_string(level) + "/3"};
+  sf::Text press_ent{ font, "press 'enter' to continue to next shift" };
+  sf::Text quit_early{ font, "press 'X' to quit to menu" };
+  sf::Text shift_over{ font, "Shift Over!"};
 
   int score = 0;
   sf::Text score_ {font, "Score: " + std::to_string(score)};
@@ -107,6 +138,10 @@ class Game
   sf::Text win_text{ font, "YOU WIN" };
   sf::Text menu_option { font, "RETURN TO MENU" };
 
+  sf::Text pass_name{ font, "Names:"};
+  sf::Text pass_dofb{ font, "D of B:" };
+  sf::Text pass_nation{ font, "Nationality:" };
+  sf::Text pass_expire{ font, "Expiry: " };
 };
 
 #endif // SFML_GAME_H
