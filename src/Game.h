@@ -44,8 +44,8 @@ class Game
   sf::Text instruct_{ font, "INSTRUCTIONS" };
 
   sf::Text instruct_menu{ font, "INSTRUCTIONS" };
-  sf::Text instructions{ font, "     right click to bring up stamps" "\n" "   left click to drag passport" "\n" "   you must complete 3 night shifts" "\n" "you can see level, score and lives in the top left""\n" "      make it to sunrise""\n" "             Good Luck!" };
-  sf::Text instruct_leave{ font, "press 'enter' to return to menu" };
+  sf::Text instructions{ font, "    Left click passports to drag them" "\n" "   Right click to bring up stamps" "\n" "  Complete 3 night shifts to win" "\n" "Make sure everyone matches their passports""\n" "You can see your lives, score and level in the top left""\n" "Good Luck!" };
+  sf::Text inst_leave{ font, "press 'enter' to return to Menu" };
 
   //  T E X T U R E S  +  S P R I T E  //
 
@@ -140,7 +140,7 @@ class Game
   sf::Text menu_option { font, "RETURN TO MENU" };
 
   sf::Text pass_name{ font, "Names:"};
-  sf::Text pass_dofb{ font, "D of B:" };
+  sf::Text pass_dofb{ font, "DoB:" };
   sf::Text pass_nation{ font, "Nationality:" };
   sf::Text pass_expire{ font, "Expiry: " };
 };
