@@ -178,6 +178,9 @@ bool Game::init()
 	textDetail(instructions, sf::Color::Black, 25);
 	textPosition(instructions, 200, 300);
 
+	textDetail(inst_leave, sf::Color::Black, 25);
+	textPosition(inst_leave, 200, 600);
+
 	/*std::string names[6] = { "Dan", "Yaz", "Elis", "Ruari", "Dylan", "Jack" };
 	std::string nation[3] = { "Kuroslavia", "Glondor", "Arastan"};
 	std::string dofb[30] = { "26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48","49","50","51","52","53","54","55" };*/
@@ -283,6 +286,7 @@ void Game::render()
 		window.draw(menu_background);
 		window.draw(instructions);
 		window.draw(instruct_menu);
+		window.draw(inst_leave);
 
 		return;
 	}
@@ -674,6 +678,7 @@ void Game::keyPressed(const sf::Event::KeyPressed* event)
 		if (event->scancode == sf::Keyboard::Scancode::X)
 		{
 			progress = false;
+
 			start_menu == true;
 
 		}
@@ -683,7 +688,7 @@ void Game::keyPressed(const sf::Event::KeyPressed* event)
 	{		if (event->scancode == sf::Keyboard::Scancode::Enter)
 		{
 			win = false;
-
+			reset_game();
 			start_menu = true;
 		}
 	}
@@ -693,8 +698,17 @@ void Game::keyPressed(const sf::Event::KeyPressed* event)
 		if (event->scancode == sf::Keyboard::Scancode::Enter)
 		{
 			lose = false;
-
+			reset_game();
 			start_menu = true;
+		}
+	}
+
+	if (instruct == true)
+	{
+		if (event->scancode == sf::Keyboard::Scancode::Enter)
+		{
+			instruct = false;
+			lose = true;
 		}
 	}
 
