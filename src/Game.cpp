@@ -958,13 +958,13 @@ void Game::passport_size()
 
 void Game::passport_writing()
 {
-	std::string names[7] = { "Dan", "Yaz", "Elis", "Ruari", "Dylan", "Jack", "Reginald T Filbin"};
+	std::string names[20] = { "Dan Shush", "Dylan Ayres", "Elis Barden", "Ruari Smiles", "Jack Bradshaw", "Leopold Dipps", "Ron Pickles", "Reggie T Filbin", "Trevor Rovert", "Brian Glump", "Theb Ible", "Steph Legs", "Reymond Mystery", "Peter Mud", "Taylor Taxley", "Franki Wayne", "Brad Stable", "Nick Trillions", "Lacy Lane"};
 	std::string dofb[30] = { "26","27","28","29","30","31","32","33","34","35","36","37","38","39","40",
 		                     "41","42","43","44","45","46","47","48","49","50","51","52","53","54","55" };
 	std::string nation[10] = { "AU", "UK", "DH", "BR", "CA", "DK", "CH", "NL", "MY", "HK"};
 	std::string expiry[10] = { "2021", "2022", "2023", "2024", "2025", "2026", "2028", "2028", "2029", "2030"};
 
-	int name_rand = rand() % 7;
+	int name_rand = rand() % 20;
 	int dofb_rand = rand() % 30;
 	int nation_rand = rand() % 10;
 	int expiry_rand = rand() % 10;
