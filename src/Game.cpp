@@ -698,6 +698,15 @@ void Game::keyPressed(const sf::Event::KeyPressed* event)
 		}
 	}
 
+	if (instruct == true)
+	{
+		if (event->scancode == sf::Keyboard::Scancode::Enter)
+		{
+			instruct = false;
+
+			start_menu = true;
+		}
+	}
 }
 
 // Called by event polling when a KeyReleased event is found

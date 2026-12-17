@@ -38,13 +38,14 @@ class Game
   //   M E N U   //
 
   menu_select menu = PLAY;
-  sf::Text menu_text{ font, "MENU" };
+  sf::Text menu_text{ font, "CROSSING" };
   sf::Text play_option{ font, "PLAY" };
   sf::Text quit_option{ font, "QUIT" };
   sf::Text instruct_{ font, "INSTRUCTIONS" };
 
   sf::Text instruct_menu{ font, "INSTRUCTIONS" };
-  sf::Text instructions{ font, "left click to bring up stamps" };
+  sf::Text instructions{ font, "     right click to bring up stamps" "\n" "   left click to drag passport" "\n" "   you must complete 3 night shifts" "\n" "you can see level, score and lives in the top left""\n" "      make it to sunrise""\n" "             Good Luck!" };
+  sf::Text instruct_leave{ font, "press 'enter' to return to menu" };
 
   //  T E X T U R E S  +  S P R I T E  //
 
