@@ -574,6 +574,19 @@ void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
 // Called by event polling when a KeyPressed event is found
 void Game::keyPressed(const sf::Event::KeyPressed* event)
 {
+
+
+	if (instruct == true)
+	{
+		if (event->scancode == sf::Keyboard::Scancode::Enter)
+		{
+			instruct = false;
+			start_menu = true;
+
+			return;
+		}
+	}
+
 	switch (menu)
 	{
 	case PLAY:
@@ -701,15 +714,7 @@ void Game::keyPressed(const sf::Event::KeyPressed* event)
 			reset_game();
 			start_menu = true;
 		}
-	}
-
-	if (instruct == true)
-	{
-		if (event->scancode == sf::Keyboard::Scancode::Enter)
-		{
-			instruct = false;
-			lose = true;
-		}
+			
 	}
 
 }
