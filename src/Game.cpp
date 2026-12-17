@@ -11,8 +11,6 @@ Game::Game(sf::RenderWindow& game_window): window(game_window)
 
 Game::~Game()
 {
-	delete[] animals;
-
 	delete character;
 	delete passport;
 	delete day;
@@ -43,11 +41,14 @@ bool Game::init()
 
 	//   T E X T   //
 
-	textDetail(score_, sf::Color::Black, 50);
-	textPosition(score_, 500, 20);
+	textDetail(score_, sf::Color::White, 25);
+	textPosition(score_, 150, 00);
 
-	textDetail(lives_, sf::Color::Black, 50);
-	textPosition(lives_, 800, 20);
+	textDetail(lives_, sf::Color::White, 25);
+	textPosition(lives_, 300, 0);
+
+	textDetail(level_, sf::Color::White, 25);
+	textPosition(level_, 0, 0);
 
 	//   L A Y O U T   //
 
@@ -66,21 +67,26 @@ bool Game::init()
 
 	//  T E X T U R E S  +  S P R I T E  //
 
-	animals[0].loadFromFile("../Data/Images/critcros/Char1.png");
-	animals[1].loadFromFile("../Data/Images/critcros/Char2.png");
-	animals[2].loadFromFile("../Data/Images/critcros/Char3.png");
-	animals[3].loadFromFile("../Data/Images/critcros/Char4.png");
-	animals[4].loadFromFile("../Data/Images/critcros/Char5.png");
-	animals[5].loadFromFile("../Data/Images/critcros/Char6.png");
+	_animals.get()->resize(8);
+	_animals.get()->at(0).loadFromFile("../Data/Images/critcros/Char1.png");
+	_animals.get()->at(1).loadFromFile("../Data/Images/critcros/Char2.png");
+	_animals.get()->at(2).loadFromFile("../Data/Images/critcros/Char3.png");
+	_animals.get()->at(3).loadFromFile("../Data/Images/critcros/Char4.png");
+	_animals.get()->at(4).loadFromFile("../Data/Images/critcros/Char5.png");
+	_animals.get()->at(5).loadFromFile("../Data/Images/critcros/Char6.png");
+	_animals.get()->at(6).loadFromFile("../Data/Images/critcros/Char7.PNG");
+	_animals.get()->at(7).loadFromFile("../Data/Images/critcros/Char8.PNG");
 
-	_passports.get()->resize(7);
+	_passports.get()->resize(9);
 	_passports.get()->at(0).loadFromFile("../Data/Images/critcros/Char1_passport.png");
 	_passports.get()->at(1).loadFromFile("../Data/Images/critcros/Char2_passport.png");
 	_passports.get()->at(2).loadFromFile("../Data/Images/critcros/Char3_passport.png");
 	_passports.get()->at(3).loadFromFile("../Data/Images/critcros/Char4_passport.png");
 	_passports.get()->at(4).loadFromFile("../Data/Images/critcros/Char5_passport.png");
 	_passports.get()->at(5).loadFromFile("../Data/Images/critcros/Char6_passport.png");
-	_passports.get()->at(6).loadFromFile("../Data/Images/critcros/passport_closed.png");
+	_passports.get()->at(6).loadFromFile("../Data/Images/critcros/Char7_passport.png");
+	_passports.get()->at(7).loadFromFile("../Data/Images/critcros/Char8_passport.png");
+	_passports.get()->at(8).loadFromFile("../Data/Images/critcros/passport_closed.png");
 
 	_sky.get()->resize(10);
 	_sky.get()->at(0).loadFromFile("../Data/Images/critcros/sky1.png");
@@ -114,8 +120,7 @@ bool Game::init()
 	passports[1].loadFromFile("../Data/Images/Critter Crossing/moose passport.png");
 	passports[2].loadFromFile("../Data/Images/Critter Crossing/penguin passport.png");*/
 
-
-	character = new sf::Sprite(animals[0]);
+	character = new sf::Sprite(_animals.get()->at(0));
     passport = new sf::Sprite(_passports.get()->at(0));
 	day = new sf::Sprite(_sky.get()->at(0));
 
@@ -141,13 +146,14 @@ bool Game::init()
 
 	// R E J E C T   A N D   A C C E P T //
 
-	accept_stamp.setPosition({ 700.f,300.f });
-	reject_stamp.setPosition({ 700.f,500.f });
+	accept_stamp.setPosition({ 800.f,300.f });
+	reject_stamp.setPosition({ 800.f,500.f });
 
 	// W I N   &   L O S E //
 
 	textDetail(win_text, sf::Color::Black, 50);
 	textPosition(win_text, 450, 100);
+
 	textDetail(lose_text, sf::Color::Black, 50);
 	textPosition(lose_text, 450, 100);
 
@@ -172,6 +178,10 @@ bool Game::init()
 	textDetail(instructions, sf::Color::Black, 25);
 	textPosition(instructions, 200, 300);
 
+	/*std::string names[6] = { "Dan", "Yaz", "Elis", "Ruari", "Dylan", "Jack" };
+	std::string nation[3] = { "Kuroslavia", "Glondor", "Arastan"};
+	std::string dofb[30] = { "26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48","49","50","51","52","53","54","55" };*/
+
 
 	return true;
 }
@@ -195,6 +205,18 @@ void Game::update(float dt)
 	if (reject == true)
 	{
 		reject_ink.setPosition(passport->getPosition() + reject_stamp_offset);
+	}
+
+	if (lives == 2)
+	{
+		textDetail(lives_, sf::Color::Yellow, 25);
+		textPosition(lives_, 300, 0);
+	}
+
+	if (lives == 1)
+	{
+		textDetail(lives_, sf::Color::Red, 25);
+		textPosition(lives_, 300, 0);
 	}
 }
 
@@ -224,6 +246,15 @@ void Game::render()
 		window.draw(desktop);
 		window.draw(*day);
 		window.draw(*passport);
+
+		if (bigpp == true)
+		{
+			window.draw(pass_name);
+			window.draw(pass_dofb);
+			window.draw(pass_nation);
+			window.draw(pass_expire);
+		}
+
 		window.draw(score_);
 		window.draw(lives_);
 		window.draw(level_);
@@ -290,6 +321,8 @@ void Game::render()
 //Called by event polling when a MouseButtonPressed event is found
 void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 {
+	sf::Vector2i position = event->position;
+
 	if (event->button == sf::Mouse::Button::Left)
 	{
 		sf::Vector2i position = event->position;
@@ -356,34 +389,166 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 			drag_offset = mouse_positionf - passport->getPosition();
 		}
 
-		if (stamped == true && character->getGlobalBounds().findIntersection(passport->getGlobalBounds()))
+		/*if (stamped == true && character->getGlobalBounds().findIntersection(passport->getGlobalBounds()))
 		{
 			acceptRejectPoints();
 			stamped = false;
+		}*/
+
+
+
+
+		/*switch (menu)
+		{
+
+			if (start_menu == true)
+			{
+		case PLAY:
+		{
+			if (play_option.getGlobalBounds().contains(mouse_positionf))
+			{
+				textDetail(play_option, sf::Color::Blue, 30);
+				textDetail(instruct_, sf::Color::Black, 30);
+				textDetail(quit_option, sf::Color::Black, 30);
+			}
 		}
-     
+		case QUIT:
+		{
+			if (quit_option.getGlobalBounds().contains(mouse_positionf))
+			{
+				textDetail(quit_option, sf::Color::Blue, 30);
+				textDetail(play_option, sf::Color::Black, 30);
+				textDetail(instruct_, sf::Color::Black, 30);
+			}
+		}
+		case INST:
+		{
+			if (instruct_.getGlobalBounds().contains(mouse_positionf))
+			{
+				textDetail(instruct_, sf::Color::Blue, 30);
+				textDetail(play_option, sf::Color::Black, 30);
+				textDetail(quit_option, sf::Color::Black, 30);
+			}
+		}
+			}
+		}*/
 	}
 
-	if (event->button == sf::Mouse::Button::Right)
-	{
-		if (aRwindowOpen == false)
+
+		if (event->button == sf::Mouse::Button::Right)
 		{
-			aRwindowOpen = true;
-			return;
+			if (aRwindowOpen == false)
+			{
+				aRwindowOpen = true;
+				return;
+			}
+
+			if (aRwindowOpen == true)
+			{
+				aRwindowOpen = false;
+				return;
+			}
 		}
 
-		if (aRwindowOpen == true)
-		{
-			aRwindowOpen = false;
-			return;
-		}
-	}
+		// Don't need to extract position to a variable like this, this is just to show you it's a Vector2i
 
-	// Don't need to extract position to a variable like this, this is just to show you it's a Vector2i
-	sf::Vector2i position = event->position;
+
+		passport_size();
+
+			}
 	
-	passport_size();
-}
+
+		/*if (event->scancode == sf::Keyboard::Scancode::Right)
+		{
+			menu = INST;
+
+			textDetail(instruct_, sf::Color::Blue, 30);
+			textDetail(play_option, sf::Color::Black, 30);
+		}
+		if (event->scancode == sf::Keyboard::Scancode::Left)
+		{
+			menu = QUIT;
+			textDetail(quit_option, sf::Color::Blue, 30);
+			textDetail(play_option, sf::Color::Black, 30);
+
+		}
+		if (event->scancode == sf::Keyboard::Scancode::Enter)
+		{
+			in_game = true;
+			start_menu = false;
+		}*/
+
+
+		//} 		break;
+		//case QUIT:
+		//{
+
+		//	if (start_menu == true)
+		//	{
+		//		if (event->scancode == sf::Keyboard::Scancode::Right)
+		//		{
+		//			menu = PLAY;
+		//			textDetail(play_option, sf::Color::Blue, 30);
+		//			textDetail(quit_option, sf::Color::Black, 30);
+
+		//		}
+		//		if (event->scancode == sf::Keyboard::Scancode::Left)
+		//		{
+		//			menu = INST;
+		//			textDetail(instruct_, sf::Color::Blue, 30);
+		//			textDetail(quit_option, sf::Color::Black, 30);
+
+		//		}
+		//		if (event->scancode == sf::Keyboard::Scancode::Enter)
+		//		{
+		//			window.close();
+		//		}
+		//	}
+		//} 		break;
+		//case INST:
+		//{
+
+		//	if (start_menu == true)
+		//	{
+		//		if (event->scancode == sf::Keyboard::Scancode::Right)
+		//		{
+		//			menu = QUIT;
+		//			textDetail(quit_option, sf::Color::Blue, 30);
+		//			textDetail(instruct_, sf::Color::Black, 30);
+
+		//		}
+		//		if (event->scancode == sf::Keyboard::Scancode::Left)
+		//		{
+		//			menu = PLAY;
+		//			textDetail(play_option, sf::Color::Blue, 30);
+		//			textDetail(instruct_, sf::Color::Black, 30);
+
+		//		}
+		//		if (event->scancode == sf::Keyboard::Scancode::Enter)
+		//		{
+		//			start_menu = false;
+		//			instruct = true;
+		//		}
+		//		break;
+		//	}
+		//}
+
+		//if (start_menu == true && play_option.getGlobalBounds().contains(mouse_positionf))
+		//{
+
+		//}
+
+		//if (start_menu == true && quit_option.getGlobalBounds().contains(mouse_positionf))
+		//{
+
+		//}
+
+		//if (start_menu == true && instruct_.getGlobalBounds().contains(mouse_positionf))
+		//{
+
+		//}
+
+
 
 //Called by event polling when a MouseButtonReleased event is found
 void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
@@ -391,8 +556,15 @@ void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
 	//Works the same as MouseButtonPressed
 	if (event->button == sf::Mouse::Button::Left)
 	{
+		if (stamped == true && character->getGlobalBounds().findIntersection(passport->getGlobalBounds()))
+		{
+			acceptRejectPoints();
+			stamped = false;
+		}
+
 		dragged = nullptr;
 	}
+	
 }
 
 // Called by event polling when a KeyPressed event is found
@@ -552,11 +724,22 @@ void Game::textPosition(sf::Text& text, float x, float y)
 
 void Game::newAnimal()
 {
-	animal_index = rand() % 6;
-	passport_index = rand() % 6;
+	animal_index = rand() % 8;
+
+	if (rand() % 2 == 0)
+	{
+		passport_index = animal_index;
+	}
+	else
+	{
+		passport_index = rand() % 8;
+	}
+
 	day_index = day_index + 1;
 
-	character->setTexture(animals[animal_index], true);
+	passport_writing();
+
+	character->setTexture(_animals.get()->at(animal_index), true);
 	/*character->setScale({ 1.5, 1.5 });
 	character->setPosition(sf::Vector2f(window.getSize().x / 12, window.getSize().y / 12));*/
 
@@ -578,12 +761,56 @@ void Game::newAnimal()
 void Game::dragSprite(sf::Sprite* sprite)
 {
 	if (sprite != nullptr)
-	{
+	{   //i=int f=float
 		sf::Vector2i mouse_position = sf::Mouse::getPosition(window);
 		sf::Vector2f mouse_positionf = static_cast<sf::Vector2f>(mouse_position);
 
 		sf::Vector2f drag_position = mouse_positionf - drag_offset;
 		sprite->setPosition({ drag_position.x, drag_position.y });
+
+		//passport stays on screen
+		sf::FloatRect pass_bound = sprite->getGlobalBounds();
+
+		//left bound
+		if (drag_position.x < -50)
+		{
+			drag_position.x = -50;
+		}
+		//top bound
+		if (drag_position.y < -20)
+		{
+			drag_position.y = -20;
+		}
+		//right bound
+		if (drag_position.x + pass_bound.size.x > 1170)
+		{
+			drag_position.x = 1170 - pass_bound.size.x;
+			/*drag_position.x = window.getSize().x - pass_bound.size.x;*/
+		}
+		//bottom bound
+		if (drag_position.y + pass_bound.size.y > 740)
+		{
+			drag_position.y = 740 - pass_bound.size.y;
+			/*drag_position.y = window.getSize().y - pass_bound.size.y;*/
+		}
+
+		sprite->setPosition(drag_position);
+
+		if (drag_position.y < 500)
+		{
+			bigpp = true;
+			passport->setTexture(_passports.get()->at(passport_index), true);
+			passport->setScale({ 0.5, 0.5 });
+
+			reject_ink.setScale({ 1,1 });
+			accept_ink.setScale({ 1,1 });
+		}
+	    else if (drag_position.y > 500)
+		{
+			bigpp = false;
+			passport->setTexture(_passports.get()->at(8), true);
+			passport->setScale({ 0.2, 0.2 });
+		}
 
 		if (stamped == true)
 		{
@@ -591,7 +818,14 @@ void Game::dragSprite(sf::Sprite* sprite)
 			bigpp = true;
 			passport->setTexture(_passports.get()->at(passport_index), true);
 			passport->setScale({ 0.5, 0.5 });
+
+			drag_offset = mouse_positionf - passport->getPosition();
 		}
+
+		pass_name.setPosition({sprite->getPosition().x + 230, sprite->getPosition().y + 303});
+		pass_dofb.setPosition({ sprite->getPosition().x + 230, sprite->getPosition().y + 348 });
+		pass_nation.setPosition({sprite->getPosition().x + 230, sprite->getPosition().y + 392});
+		pass_expire.setPosition({ sprite->getPosition().x + 110, sprite->getPosition().y + 425 });
 	}
 }
 
@@ -656,29 +890,29 @@ void Game::acceptRejectPoints()
 	newAnimal();
 }
 
-void Game::winloseConditions()
-{
-	/*switch (winLose)
-	{
-	case DAYS:
-	{
-		if()
-	}
-	case WIN:
-	{
-		if (score == 10)
-		{
-			win = true;
-
-		}
-		if (event->scancode == sf::Keyboard::Scancode::Enter)
-		{
-			window.close();
-		}
-		break;
-	}
-	}*/
-}
+//void Game::winloseConditions()
+//{
+//	/*switch (winLose)
+//	{
+//	case DAYS:
+//	{
+//		if()
+//	}
+//	case WIN:
+//	{
+//		if (score == 10)
+//		{
+//			win = true;
+//
+//		}
+//		if (event->scancode == sf::Keyboard::Scancode::Enter)
+//		{
+//			window.close();
+//		}
+//		break;
+//	}
+//	}*/
+//}
 
 void Game::reset_game()
 {
@@ -717,14 +951,31 @@ void Game::passport_size()
 	if (counter.getGlobalBounds().findIntersection(passport->getGlobalBounds()))
 	{
 		bigpp = false;
-		passport->setTexture(_passports.get()->at(6), true);
+		passport->setTexture(_passports.get()->at(8), true);
 		passport->setScale({ 0.2, 0.2 });
-
-		/*passport->setPosition(passport->getGlobalBounds().findIntersection(mouse_positionf));*/
-
-		//accept_ink.setPosition(passport->getPosition() + accept_stamp_offset);
-
-		//reject_ink.setScale({0.5,0.5});
-		//accept_ink.setScale({ 0.5,0.5 });
 	}
+}
+
+void Game::passport_writing()
+{
+	std::string names[7] = { "Dan", "Yaz", "Elis", "Ruari", "Dylan", "Jack", "Reginald T Filbin"};
+	std::string dofb[30] = { "26","27","28","29","30","31","32","33","34","35","36","37","38","39","40",
+		                     "41","42","43","44","45","46","47","48","49","50","51","52","53","54","55" };
+	std::string nation[10] = { "AU", "UK", "DH", "BR", "CA", "DK", "CH", "NL", "MY", "HK"};
+	std::string expiry[10] = { "2021", "2022", "2023", "2024", "2025", "2026", "2028", "2028", "2029", "2030"};
+
+	int name_rand = rand() % 7;
+	int dofb_rand = rand() % 30;
+	int nation_rand = rand() % 10;
+	int expiry_rand = rand() % 10;
+
+	pass_name.setString("Names: " + names[name_rand]);
+	pass_dofb.setString("D of B: " + dofb[dofb_rand]);
+	pass_nation.setString("Nationality: " + nation[nation_rand]);
+	pass_expire.setString("Expiry: " + expiry[expiry_rand]);
+
+	textDetail(pass_name, sf::Color::Black, 20);
+	textDetail(pass_dofb, sf::Color::Black, 20);
+	textDetail(pass_nation, sf::Color::Black, 20);
+	textDetail(pass_expire, sf::Color::Black, 20);
 }

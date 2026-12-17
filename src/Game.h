@@ -24,10 +24,11 @@ class Game
   void newAnimal();
   void dragSprite(sf::Sprite* sprite);
   void acceptRejectPoints();
-  void winloseConditions();
+ /* void winloseConditions();*/
   void reset_game();
   void reset_round();
   void passport_size();
+  void passport_writing();
 
  private:
   sf::RenderWindow& window;
@@ -83,7 +84,8 @@ class Game
   sf::Sprite* passport;
   sf::Sprite* day;
 
-  sf::Texture* animals = new sf::Texture[6];
+  //sf::Texture* animals = new sf::Texture[8];
+  std::unique_ptr<std::vector<sf::Texture>> _animals = std::make_unique<std::vector<sf::Texture>>();
   //sf::Texture* passports = new sf::Texture[6];
   std::unique_ptr<std::vector<sf::Texture>> _passports = std::make_unique<std::vector<sf::Texture>>();
   /*sf::Texture* sky = new sf::Texture[10];*/
@@ -136,6 +138,10 @@ class Game
   sf::Text win_text{ font, "YOU WIN" };
   sf::Text menu_option { font, "RETURN TO MENU" };
 
+  sf::Text pass_name{ font, "Names:"};
+  sf::Text pass_dofb{ font, "D of B:" };
+  sf::Text pass_nation{ font, "Nationality:" };
+  sf::Text pass_expire{ font, "Expiry: " };
 };
 
 #endif // SFML_GAME_H
