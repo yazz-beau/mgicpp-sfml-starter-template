@@ -958,19 +958,19 @@ void Game::passport_size()
 
 void Game::passport_writing()
 {
-	std::string names[20] = { "Dan Shush", "Dylan Ayres", "Elis Barden", "Ruari Smiles", "Jack Bradshaw", "Leopold Dipps", "Ron Pickles", "Reggie T Filbin", "Trevor Rovert", "Brian Glump", "Theb Ible", "Steph Legs", "Reymond Mystery", "Peter Mud", "Taylor Taxley", "Franki Wayne", "Brad Stable", "Nick Trillions", "Lacy Lane"};
+	std::string names[20] = { "Dan Shush", "Dylan Ayres", "Elis Barden", "Ruari Smiles", "Jack Bradshaw", "Leopold Dipps", "Ron Pickles", "Reggie T Filbin", "Trevor Rovert", "Brian Glump", "Theb Ible", "Steph Legs", "Reymond Mystery", "Peter Mud", "Taylor Taxley", "Franki Wayne", "Brad Stable", "Nick Trillions", "Lacy Lane", ""};
 	std::string dofb[30] = { "26","27","28","29","30","31","32","33","34","35","36","37","38","39","40",
 		                     "41","42","43","44","45","46","47","48","49","50","51","52","53","54","55" };
-	std::string nation[10] = { "AU", "UK", "DH", "BR", "CA", "DK", "CH", "NL", "MY", "HK"};
-	std::string expiry[10] = { "2021", "2022", "2023", "2024", "2025", "2026", "2028", "2028", "2029", "2030"};
+	std::string nation[10] = { "AU", "UK", "DH", "BR", "CA", "QB", "CH", "NL", "MY", "HK"};
+	std::string expiry[5] = {/* "2021", "2022", "2023", "2024", "2025", */"2026", "2027", "2028", "2029", "2030"};
 
 	int name_rand = rand() % 20;
 	int dofb_rand = rand() % 30;
 	int nation_rand = rand() % 10;
-	int expiry_rand = rand() % 10;
+	int expiry_rand = rand() % 5;
 
 	pass_name.setString("Names: " + names[name_rand]);
-	pass_dofb.setString("D of B: " + dofb[dofb_rand]);
+	pass_dofb.setString("DoB: " + dofb[dofb_rand]);
 	pass_nation.setString("Nationality: " + nation[nation_rand]);
 	pass_expire.setString("Expiry: " + expiry[expiry_rand]);
 
