@@ -44,7 +44,13 @@ class Game
   sf::Text instruct_{ font, "INSTRUCTIONS" };
 
   sf::Text instruct_menu{ font, "INSTRUCTIONS" };
-  sf::Text instructions{ font, "    Left click passports to drag them" "\n" "   Right click to bring up stamps" "\n" "  Complete 3 night shifts to win" "\n" "Make sure everyone matches their passports""\n" "You can see your lives, score and level in the top left""\n" "Good Luck!" };
+  sf::Text instructions{ font, "           Left click passports to drag them"             "\n" 
+	                           "            Right click to bring up stamps"               "\n" 
+	                           "             Complete 3 night shifts to win"              "\n" 
+	                           "       Make sure everyone matches their passports"        "\n"
+	                           "Passports with banned characteristics must be rejected" "\n"
+	                           "You can see your lives, score and level in the top left" "\n" 
+	                           "                         Good Luck!" };
   sf::Text inst_leave{ font, "press 'enter' to return to Menu" };
 
   //  T E X T U R E S  +  S P R I T E  //
@@ -139,10 +145,25 @@ class Game
   sf::Text win_text{ font, "YOU WIN" };
   sf::Text menu_option { font, "RETURN TO MENU" };
 
+  // P A S S P O R T    I N F O //
+
   sf::Text pass_name{ font, "Names:"};
-  sf::Text pass_dofb{ font, "DoB:" };
+  sf::Text pass_dofb{ font, "Age:" };
   sf::Text pass_nation{ font, "Nationality:" };
   sf::Text pass_expire{ font, "Expiry: " };
+
+  //  N O T   A L L O W E D  //
+
+  sf::Text banned_text{ font, "DO NOT ALLOW IN:" };
+  sf::Text not_allowed_name{ font, "Anyone called: " };
+  sf::Text not_allowed_nation{ font, "Anyone from: " };
+  sf::Text not_allowed_expire{ font, "Expiry: " };
+
+  bool banned = false;
+  
+  int name_nota = 25;
+  int nation_nota = 10;
+
 };
 
 #endif // SFML_GAME_H

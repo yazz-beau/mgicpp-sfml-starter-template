@@ -23,8 +23,8 @@ bool Game::init()
 
 	start_menu = true;
 
-	textDetail(menu_text, sf::Color::Black, 50);
-	textPosition(menu_text, 450, 100);
+	textDetail(menu_text, sf::Color::Black, 70);
+	textPosition(menu_text, 350, 100);
 
 	textDetail(play_option, sf::Color::Black, 30);
 	textPosition(play_option, 100, 300);
@@ -176,15 +176,16 @@ bool Game::init()
 	textPosition(instruct_menu, 400, 100);
 
 	textDetail(instructions, sf::Color::Black, 25);
-	textPosition(instructions, 200, 300);
+	textPosition(instructions, 300, 300);
 
 	textDetail(inst_leave, sf::Color::Black, 25);
-	textPosition(inst_leave, 200, 600);
+	textPosition(inst_leave, 300, 600);
 
 	/*std::string names[6] = { "Dan", "Yaz", "Elis", "Ruari", "Dylan", "Jack" };
 	std::string nation[3] = { "Kuroslavia", "Glondor", "Arastan"};
 	std::string dofb[30] = { "26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48","49","50","51","52","53","54","55" };*/
 
+	passport_writing();
 
 	return true;
 }
@@ -248,6 +249,10 @@ void Game::render()
 		window.draw(counter);
 		window.draw(desktop);
 		window.draw(*day);
+	/*	window.draw(not_allowed_expire);*/
+		window.draw(not_allowed_name);
+		window.draw(not_allowed_nation);
+		window.draw(banned_text);
 		window.draw(*passport);
 
 		if (bigpp == true)
@@ -277,6 +282,18 @@ void Game::render()
 			window.draw(accept_stamp);
 			window.draw(reject_stamp);
 		}
+
+
+	/*	if (level == 2)
+		{
+			window.draw(not_allowed_nation);
+		}
+
+		if (level == 3)
+		{
+			window.draw(not_allowed_nation);
+			window.draw(not_allowed_expire);
+		}*/
 
 		return;
 	}
@@ -815,7 +832,7 @@ void Game::dragSprite(sf::Sprite* sprite)
 
 		sprite->setPosition(drag_position);
 
-		if (drag_position.y < 500)
+		if (drag_position.y < 300)
 		{
 			bigpp = true;
 			passport->setTexture(_passports.get()->at(passport_index), true);
@@ -824,7 +841,7 @@ void Game::dragSprite(sf::Sprite* sprite)
 			reject_ink.setScale({ 1,1 });
 			accept_ink.setScale({ 1,1 });
 		}
-	    else if (drag_position.y > 500)
+	    else if (drag_position.y > 300)
 		{
 			bigpp = false;
 			passport->setTexture(_passports.get()->at(8), true);
@@ -850,28 +867,44 @@ void Game::dragSprite(sf::Sprite* sprite)
 
 void Game::acceptRejectPoints()
 {
-
-	if (animal_index == passport_index && accept == true)
+	if (banned == true)
 	{
-		score = score + 1;
-		std::cout << "Correct";
+	    if (accept == true)
+	    {
+		   lives = lives - 1;
+		   std::cout << "Wrong";
+	    }
+		if (reject == true)
+		{
+			score = score + 1;
+			std::cout << "Correct";
+		}
 	}
-	else if (accept == true)
+	else if (banned == false)
 	{
-		lives = lives - 1;
-		std::cout << "Wrong";
+		if (animal_index == passport_index && accept == true)
+		{
+			score = score + 1;
+			std::cout << "Correct";
+		}
+		else if (accept == true)
+		{
+			lives = lives - 1;
+			std::cout << "Wrong";
+		}
+
+		if (animal_index == passport_index && reject == true)
+		{
+			lives = lives - 1;
+			std::cout << "Wrong";
+		}
+		else if (reject == true)
+		{
+			score = score + 1;
+			std::cout << "Correct";
+		}
 	}
 	
-	if (animal_index == passport_index && reject == true)
-	{
-		lives = lives - 1;
-		std::cout << "Wrong";
-	}
-	else if (reject == true)
-	{
-		score = score + 1;
-		std::cout << "Correct";
-	}
 
 	if (lives == 0)
 	{
@@ -894,7 +927,7 @@ void Game::acceptRejectPoints()
 		level++;
 		progress = true;
 		in_game = false;
-
+		banned = false;
 		accept = false;
 		reject = false;
 
@@ -905,6 +938,7 @@ void Game::acceptRejectPoints()
 
 	accept = false;
 	reject = false;
+	banned = false;
 
 	newAnimal();
 }
@@ -941,6 +975,7 @@ void Game::reset_game()
 		score = 0;
 		lives = 3;
 		day_index = 0;
+		level = 1;
 	}
 
 }
@@ -952,6 +987,7 @@ void Game::reset_round()
 	{
 		lives = 3;
 		day_index = 0;
+		passport_writing();
 	}
 }
 
@@ -977,19 +1013,20 @@ void Game::passport_size()
 
 void Game::passport_writing()
 {
-	std::string names[20] = { "Yaz Beau", "Dan Shush", "Dylan Ayres", "Elis Barden", "Ruari Smiles", "Jack Bradshaw", "Leopold Dipps", "Ron Pickles", "Reggie T Filbin", "Trevor Rovert", "Brian Glump", "Theb Ible", "Steph Legs", "Reymond Mystery", "Peter Mud", "Taylor Taxley", "Franki Wayne", "Brad Stable", "Nick Trillions", "Lacy Lane"};
-	std::string dofb[30] = { "26","27","28","29","30","31","32","33","34","35","36","37","38","39","40",
-		                     "41","42","43","44","45","46","47","48","49","50","51","52","53","54","55" };
-	std::string nation[10] = { "AU", "UK", "DH", "BR", "CA", "QB", "CH", "NL", "MY", "HK"};
-	std::string expiry[5] = {/* "2021", "2022", "2023", "2024", "2025", */"2026", "2027", "2028", "2029", "2030"};
+	std::string names[25] = { "Dan Shush", "Dylan Ayres", "Elis Barden", "Ruari Smiles", "Jack Bradshaw", "Leopold Dipps", "Ron Pickles", "Reggie T Filbin", "Trevor Rovert", "Brian Glump", "Theb Ible", "Steph Legs", "Reymond Mystery", "Peter Mud", "Taylor Taxley", "Franki Wayne", "Brad Stable", "Nick Trilli", "Lacy Lane", "Hugh Dongle", "Peorge Pie", "Cecile Pharp", "Kimmy Limbly", "Scrooge McGruffin", "Cletus Klank", };
+	std::string dofb[45] = { "26","27","28","29","30","31","32","33","34","35","36","37","38","39","40",
+		                     "41","42","43","44","45","46","47","48","49","50","51","52","53","54","55",
+	                         "56","57","58","59","60","61","62","63","64","65","66","67","68","69","70"};
+	std::string nation[6] = { "AU", "UK", "CH", "NL", "MY", "HK"};
+	std::string expiry[7] = { "2024", "2025", "2026", "2027", "2028", "2029", "2030"};
 
-	int name_rand = rand() % 20;
+	int name_rand = rand() % 25;
 	int dofb_rand = rand() % 30;
-	int nation_rand = rand() % 10;
-	int expiry_rand = rand() % 5;
+	int nation_rand = rand() % 6;
+	int expiry_rand = rand() % 7;
 
-	pass_name.setString("Names: " + names[name_rand]);
-	pass_dofb.setString("DoB: " + dofb[dofb_rand]);
+	pass_name.setString("Name: " + names[name_rand]);
+	pass_dofb.setString("Age: " + dofb[dofb_rand]);
 	pass_nation.setString("Nationality: " + nation[nation_rand]);
 	pass_expire.setString("Expiry: " + expiry[expiry_rand]);
 
@@ -997,4 +1034,62 @@ void Game::passport_writing()
 	textDetail(pass_dofb, sf::Color::Black, 20);
 	textDetail(pass_nation, sf::Color::Black, 20);
 	textDetail(pass_expire, sf::Color::Black, 20);
+
+	//  N O T   A L L O W E D  //
+
+	banned = false;
+
+	if (progress == true || start_menu == true)
+	{
+		name_nota = rand() % 25;
+		nation_nota = rand() % 6;
+
+		not_allowed_name.setString("Anyone called: " + names[name_nota]);
+		not_allowed_nation.setString("Anyone from: " + nation[nation_nota]);
+		/*not_allowed_expire.setString("Date of expiry must match or be higher than " + expiry[1]);*/
+
+		textDetail(not_allowed_name, sf::Color::Black, 20);
+		textDetail(not_allowed_nation, sf::Color::Black, 20);
+
+		textPosition(not_allowed_name, 400, 190);
+		textPosition(not_allowed_nation, 400, 220);
+	}
+
+	if (name_nota == name_rand)
+	{
+		banned = true;
+	}
+
+	if (nation_nota == nation_rand)
+	{
+		banned = true;
+	}
+
+	//not_allowed_name.setString("Name: " + names[name_nota]);
+	//not_allowed_nation.setString("Nationality: " + nation[nation_nota]);
+	/*not_allowed_expire.setString("Date of expiry must match or be higher than " + expiry[1]);*/
+
+	textDetail(not_allowed_name, sf::Color::Black, 20);
+	textDetail(not_allowed_nation, sf::Color::Black, 20);
+	textDetail(banned_text, sf::Color::Black, 20);
+	textPosition(banned_text, 400, 160);
+	textPosition(not_allowed_name, 400, 190);
+	textPosition(not_allowed_nation, 400, 220);
+
+	/*textDetail(not_allowed_expire, sf::Color::Black, 20);*/
+	/*textPosition(not_allowed_expire, 400, 250);*/
+
+	/*if (expiry[expiry_rand] < expiry[1])
+	{
+		banned = true;
+	}*/
+
+	/*if (lives == 2)
+	{
+		
+	}*/
+
 }
+
+
+
